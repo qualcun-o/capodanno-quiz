@@ -106,6 +106,8 @@ body.rc,body.bz{position:fixed;inset:0;overflow:hidden}
 .tg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.tg label{font-weight:700;color:var(--c)}.tg input{width:100%;margin-top:6px;border:0;border-radius:14px;background:var(--crema);color:var(--ink);font-weight:800;font-size:30px;text-align:center;min-height:68px}.tg input::placeholder{font-size:18px;font-weight:500;color:#101c4080}
 .pun{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.pun div{background:var(--c);color:var(--ink);border-radius:18px;padding:16px;text-align:center;line-height:1.15}.pun b{display:block;font-size:48px;font-weight:800}.pun span{font-weight:600;overflow-wrap:anywhere}.testo+.sec{width:100%;margin-top:14px}
 .attesa{display:grid;place-content:center;text-align:center;gap:6px;height:60vh;color:var(--tenue)}.attesa h1{color:var(--crema)}
+.scuoti{animation:scuoti .4s}@keyframes scuoti{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@media (max-height:480px){#bd.full{display:block}#bd.full .cart{overflow:visible}.rows{min-height:0}}
 .velo{position:fixed;inset:0;background:#050917b8;z-index:8}.sh{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,680px);max-height:88vh;max-height:88dvh;overflow:auto;background:#1b2958;border-radius:22px 22px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}.sh.su{bottom:auto;top:calc(8px + env(safe-area-inset-top));width:min(calc(100% - 16px),664px);border-radius:22px;padding-bottom:18px}
 .sh header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.sh h3{font-size:15px;font-weight:600;color:var(--tenue);margin:16px 0 8px}.sh h3:first-of-type{margin-top:0}.sh .sec{background:#33457f}.sh .seg{background:#0f1a3d}.sh>.lg{width:100%;margin-top:14px}
 .due2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.due2>div{display:grid;gap:8px;align-content:start}.due2 button{display:flex;align-items:center;gap:10px;min-height:56px;border-radius:14px;padding:6px 10px;box-shadow:inset 0 0 0 2px var(--c);text-align:left;line-height:1.1}.due2 [aria-pressed=true]{background:var(--c);color:var(--ink)}.due2 [aria-pressed=true] .pf{border-color:var(--ink);color:var(--crema)}.due2 b{overflow-wrap:anywhere;font-weight:700}
@@ -583,7 +585,7 @@ const Bt=(a,v,t,c='',x='')=>`<button data-a="${a}" ${v===''?'':`data-v="${v}"`} 
 const pf=(n,t,c='')=>{const k=ky(n);return`<span class="pf c${t} ${c}" ${n?bg(k):''}>${n&&!FO[k]?E(ini(n)):n?'':ic('plus')}</span>`};
 const lungo=n=>n.length>9?'lu':'';
 const ord=['prima','seconda','terza','quarta','quinta'];
-const riga=(qi,a,o={})=>`<ol class="rows">${Q[qi].r.map((r,i)=>{const on=o.open?.includes(i),no=o.no===i;return`<li><button data-a="${a}" data-v="${i}" class="${on?'op':no?'gia':''}" ${on||no&&!o.np||o.off?'disabled':''}><i>${on?ic('ok'):i+1}</i><span><b>${E(r.l)}</b>${no?`<small>già detta dal primo${o.np?': toccala per il suono di errore':''}</small>`:r.v?`<small>${E(r.v)}</small>`:''}</span>${o.np?'':`<em>${r.n}</em>`}</button></li>`}).join('')}</ol>`;
+const riga=(qi,a,o={})=>`<ol class="rows">${Q[qi].r.map((r,i)=>{const on=o.open?.includes(i),no=o.no===i;return`<li><button data-a="${a}" data-v="${i}" class="${on?'op':no?'gia':''}" ${on||no&&!o.np?'disabled':''}><i>${on?ic('ok'):i+1}</i><span><b>${E(r.l)}</b>${no?`<small>già detta dal primo${o.np?': toccala per il suono di errore':''}</small>`:r.v?`<small>${E(r.v)}</small>`:''}</span>${o.np?'':`<em>${r.n}</em>`}</button></li>`}).join('')}</ol>`;
 
 // --- pagine: ognuna restituisce il corpo e i tasti in basso
 const pSq=()=>{
@@ -710,6 +712,8 @@ const AZ={
   turn(v){const[t,i]=v.split(',');sheet=null;if(!act('turn',+t,+i))drawRc()},fwho(v){const[t,i]=v.split(',');act('fwho',+t,+i)},sc(v){const[t,d]=v.split(',');act('sc',+t,+d)},
   reset(){if(!sicuro){sicuro=1;drawRc();setTimeout(()=>{if(sicuro){sicuro=0;drawRc()}},4000);return}sicuro=0;act('reset')},
   esci(){storia('replaceState',location.pathname+location.search);if(location.hash)location.hash='';location.reload()},async ricarica(){if(await raggiungibile())location.reload();else alert('Questo telefono non ha internet: controlla il Wi-Fi o i dati mobili. La partita non si perde.')}};
+// ha toccato una risposta troppo presto: si fa notare la domanda a cui deve rispondere prima
+const scuoti=()=>{const e=document.querySelector(S.ph=='who'?'#ft':'#bd .chi');if(!e)return;e.classList.remove('scuoti');void e.offsetWidth;e.classList.add('scuoti')};
 let tapK='',tapT=0;
 $('rc').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;
   const a=document.activeElement;if(a&&a.tagName=='INPUT'&&a!==e.target)a.blur();giu=false;ferma=0;        // chi sta scrivendo: prima si salva
@@ -718,7 +722,7 @@ $('rc').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b|
   if(b.closest('#ft')&&now-phT<450&&!['nav'].includes(k))return;                          // il tasto è appena cambiato sotto il dito
   tapK=id;tapT=now;navigator.vibrate?.(12);
   if(k.startsWith('fset')){sheet=null;if(!act('fset',+k.slice(4),+v))drawRc();return}
-  if(AZ[k])AZ[k](v);else if(M[k]&&!act(k,...(v===undefined?[]:[v])))drawRc()});
+  if(AZ[k])AZ[k](v);else if(M[k]&&!act(k,...(v===undefined?[]:[v]))){drawRc();if(k=='rev')scuoti()}});
 $('rc').addEventListener('change',e=>{const d=e.target.dataset,v=e.target.value.trim();aspetta(150);
   if(d.n)tweak(s=>{s.names[d.n]=v});
   else if(d.p){const[t,i]=d.p.split(',').map(Number),o=S.pl[t][i];if(o==v)return;tweak(s=>{s.pl[t][i]=v;s.fin.who=s.fin.who.map(w=>w==o?v:w)});fotoSync()}

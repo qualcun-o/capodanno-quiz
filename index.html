@@ -22,7 +22,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* pagina iniziale */
-#pick{min-height:100dvh;display:grid;align-content:center;justify-items:center;gap:22px;padding:28px 20px;background:var(--sfondo)}
+#pick{min-height:100vh;min-height:100dvh;display:grid;align-content:center;justify-items:center;gap:22px;padding:28px 20px;background:var(--sfondo)}
 #pick h1{font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:800;text-align:center;text-wrap:balance}
 .scelta{display:grid;gap:12px;width:min(100%,620px)}.scelta button{border-radius:18px;padding:20px 24px;text-align:left;background:var(--crema);color:var(--ink)}.scelta b{display:block;font-size:24px;line-height:1.2}.scelta small{font-size:16px}
 .scelta #bTv{background:var(--oro)}.scelta #bBz{background:none;box-shadow:inset 0 0 0 2px #fff6df66;color:var(--crema);padding:14px 24px}.scelta #bBz b{font-size:19px}.scelta #bBz small{color:var(--tenue)}
@@ -33,7 +33,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 
 /* la TV */
 .zitto{cursor:none}
-#tv{height:100dvh;overflow:hidden;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--sfondo)}
+#tv{height:100vh;height:100dvh;overflow:hidden;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--sfondo)}
 .sc{display:grid;grid-template-columns:1fr auto 1fr;align-items:start}.tm{padding:2.6vh 2.6vw 1vh;display:flex;align-items:center;gap:1.2vw;font-weight:700;font-size:min(2.7vw,4.6vh);line-height:1.15}.tm:last-child{justify-content:flex-end}
 .tm b{font-size:min(4.4vw,7.6vh);font-weight:800;line-height:1.25;background:var(--c);color:var(--notte);border-radius:1.4vh;padding:0 1.5vw;min-width:7.5vw;text-align:center;flex:none;transition:box-shadow .3s}.tm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:.5vh;border-bottom:.6vh solid transparent;transition:border-color .3s}.tm.on span{border-color:var(--c)}.tm.on b{box-shadow:0 0 0 .5vh var(--notte),0 0 0 1vh var(--c)}
 .pot{background:var(--oro);color:var(--ink);min-width:17vw;text-align:center;padding:1.8vh 2vw 1.2vh;font-weight:800;font-size:min(5vw,8.6vh);line-height:1;border-radius:0 0 2.4vh 2.4vh}.pot small{display:block;font-size:min(1.6vw,2.7vh);font-weight:700;margin-bottom:.4vh;min-height:1.1em}
@@ -69,7 +69,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 
 /* il telecomando */
 body.rc,body.bz{position:fixed;inset:0;overflow:hidden}
-#rc{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;background:var(--notte);font-size:16px}
+#rc{height:100vh;height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;background:var(--notte);font-size:16px}
 #hd{display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px}
 .qd{width:48px;min-height:48px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--blu2);padding:0}
 .pti{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px}.pti span{border-radius:12px;box-shadow:inset 0 0 0 2px var(--c);height:50px;padding:0 6px;display:grid;align-content:center;text-align:center}.pti small{font-size:12px;line-height:1.2;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pti b{font-size:21px;line-height:1.1;font-weight:800}.pti .on{background:var(--c);color:var(--ink)}
@@ -78,14 +78,14 @@ body.rc,body.bz{position:fixed;inset:0;overflow:hidden}
 #bd{flex:1;min-height:0;overflow:auto;padding:8px 14px 16px;-webkit-overflow-scrolling:touch}#bd.full{display:flex;flex-direction:column;padding:6px 10px 0}
 #ft{display:flex;gap:8px;padding:8px 10px}#ft .lg{flex:1}#ft .sec:not(.qd):not(.lg){flex:0 1 auto}#nv+#sheet{display:contents}
 #rc:has(#nv[hidden]) #ft{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
-#nv{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ffffff1f;padding:4px 6px calc(4px + env(safe-area-inset-bottom))}#nv button{display:grid;justify-items:center;gap:1px;padding:6px 2px;font-size:13px;font-weight:600;color:var(--tenue);border-radius:12px}#nv [aria-current=page]{color:var(--oro)}
+#nv{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ffffff1f;padding:4px 6px calc(4px + env(safe-area-inset-bottom))}#nv button{display:grid;justify-items:center;gap:1px;padding:6px 2px;font-size:13px;font-weight:600;color:var(--tenue);border-radius:12px}#nv [aria-current=page]{color:var(--oro)}#nv button{position:relative}#nv .avv::after{content:"";position:absolute;top:5px;left:calc(50% + 10px);width:10px;height:10px;border-radius:50%;background:var(--c0);box-shadow:0 0 0 2px var(--notte)}
 #rc h1{font-size:22px;line-height:1.2;font-weight:800;text-wrap:balance}#rc h2{font-size:17px;font-weight:700}.nota{color:var(--tenue);font-size:15px}.testo{margin-top:8px}.nota.bene{display:flex;align-items:center;gap:6px;color:var(--c1)}.nota.male{color:#ffb39f}
 .pf{width:36px;height:36px;border-radius:50%;background:#1b2f63 center/cover;border:2px solid var(--c);color:var(--c);display:grid;place-items:center;font-weight:800;font-size:16px;flex:none}.pf.big{width:min(76px,20vw);height:min(76px,20vw);border-width:3px;font-size:30px}
 .team2{display:grid;gap:12px}.tcard{background:var(--blu);border-radius:18px;padding:6px 12px 12px;border-top:5px solid var(--c)}.tn{width:100%;border:0;background:none;font-weight:800;font-size:19px;padding:8px 2px;min-height:44px;border-radius:8px;text-overflow:ellipsis}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}.tri button{display:grid;justify-items:center;gap:6px;border-radius:14px;padding:6px 2px;position:relative}.tri b{font-size:15px;font-weight:600;line-height:1.15;overflow-wrap:anywhere}.tri .vuoto{color:var(--tenue)}.tri .vuoto .pf{border-style:dashed;background:none}.tri button:active{background:#ffffff14}.tri .su{background:var(--blu2)}.tri u{position:absolute;top:4px;right:14%;width:28px;height:28px;border-radius:50%;background:var(--oro);color:var(--ink);font-weight:800;text-decoration:none;display:grid;place-items:center}
 .blocco{margin-top:20px}.blocco summary{font-weight:700;font-size:17px;padding:8px 0;cursor:pointer}.reg{display:grid;gap:10px;font-size:15px}.reg b{color:var(--oro)}
 .mos{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;margin:10px 0}.mos button{aspect-ratio:1;border-radius:10px;background:var(--blu) center/cover;display:grid;place-items:center}.mos .add{box-shadow:inset 0 0 0 2px var(--oro);color:var(--oro);background:none}.mos .via{opacity:.5}
-.cod{background:var(--blu);border-radius:14px;padding:12px;margin-top:6px}.cod label{font-weight:600}.cod div{display:grid;grid-template-columns:1fr auto;gap:8px;margin:8px 0 6px}.cod input{border:0;border-radius:12px;background:var(--crema);color:var(--ink);font-weight:800;font-size:20px;letter-spacing:.14em;text-transform:uppercase;padding:0 14px;min-height:52px;width:100%}.cod input::placeholder{letter-spacing:0;font-weight:500;font-size:16px;text-transform:none;color:#101c4099}.cod p{font-size:14px;color:var(--tenue)}
+.cod{background:var(--blu);border-radius:18px;padding:12px;margin-bottom:12px;box-shadow:inset 0 0 0 2px var(--oro)}.cod label{font-weight:600}.cod div{display:grid;grid-template-columns:1fr auto;gap:8px;margin:8px 0 6px}.cod input{border:0;border-radius:12px;background:var(--crema);color:var(--ink);font-weight:800;font-size:20px;letter-spacing:.14em;text-transform:uppercase;padding:0 14px;min-height:52px;width:100%}.cod input::placeholder{letter-spacing:0;font-weight:500;font-size:16px;text-transform:none;color:#101c4099}.cod p{font-size:14px;color:var(--tenue)}
 .fondo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:18px}
 .corso{display:block;width:100%;text-align:left;background:var(--oro);color:var(--ink);border-radius:14px;padding:12px 16px;margin-bottom:14px;line-height:1.25}.corso small{display:block;font-size:15px}
 .dom{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 20px}.dom button{display:grid;grid-template-columns:28px 1fr;align-items:center;gap:6px;text-align:left;background:var(--blu);border-radius:12px;padding:8px 10px;min-height:54px}.dom i{font-style:normal;font-weight:800;color:var(--oro);display:grid}.dom b{font-weight:600;line-height:1.15;font-size:15px}.dom button:active{background:var(--blu2)}.dom .fatta{background:none;box-shadow:inset 0 0 0 1px #ffffff2e;color:var(--tenue)}.dom .fatta i{color:var(--c1)}.fin5 button{background:none;box-shadow:inset 0 0 0 1px #f3c45b66}
@@ -93,7 +93,7 @@ body.rc,body.bz{position:fixed;inset:0;overflow:hidden}
 .str{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:var(--c,var(--blu2));color:var(--ink);border-radius:14px 14px 0 0;padding:6px 12px;min-height:52px;line-height:1.2;flex:none}.str>span:first-child{flex:1}.str b{font-weight:800}.str>span:first-child .ic{width:17px;height:17px;vertical-align:-3px;margin-left:3px;stroke-width:3}.str small{display:block;font-size:14px;font-weight:500}.str .pf{border-color:var(--ink);color:var(--crema);order:-1;width:40px;height:40px}
 .sg{display:flex;gap:2px}.sg span{color:#101c4040}.sg .si{color:#8f0f22}.sg .ic{stroke-width:4;width:22px;height:22px;display:block}
 .chi{background:var(--blu);border-radius:14px 14px 0 0;padding:10px 12px 12px;flex:none}.chi p{font-weight:600;margin-bottom:8px}.chi>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chi button{background:var(--c);color:var(--ink);border-radius:14px;min-height:64px;padding:8px 6px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;line-height:1.1}.chi b{overflow-wrap:anywhere}.chi .lu{font-size:14px;gap:6px}.chi .lu .pf{width:32px;height:32px;font-size:14px}.chi .pf{border-color:var(--ink);color:var(--crema);width:42px;height:42px}.chi button:active{filter:brightness(.82)}
-.cart{background:var(--crema);color:var(--ink);border-radius:0 0 14px 14px;overflow:auto;flex:1;min-height:0;-webkit-overflow-scrolling:touch}.cart.mini{border-radius:14px;max-height:52dvh;margin-bottom:10px}
+.cart{background:var(--crema);color:var(--ink);border-radius:0 0 14px 14px;overflow:auto;flex:1;min-height:0;-webkit-overflow-scrolling:touch}.cart.mini{border-radius:14px;max-height:52vh;max-height:52dvh;margin-bottom:10px}
 .rows{display:flex;flex-direction:column;min-height:calc(100% - 26px)}.rows li{flex:1 0 auto;display:flex;border-bottom:1px solid #101c4024}.rows button{flex:1;display:grid;grid-template-columns:20px 1fr 42px;gap:8px;align-items:center;text-align:left;padding:3px 8px 3px 10px;min-height:44px;line-height:1.18}.rows i{font-style:normal;font-weight:700;color:#101c408c;font-size:15px}.rows b{display:block;font-weight:700;font-size:17px}.rows small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:#46507a}.rows em{font-style:normal;font-weight:800;font-size:18px;text-align:center;background:var(--oro);border-radius:9px;padding:5px 0}
 .rows button:not(:disabled):active{background:var(--oro)}.rows .op{background:var(--carta)}.rows .op i{color:#157a4a}.rows .op .ic{width:20px;height:20px;stroke-width:3.500}.rows .op em{background:#157a4a;color:#fff}.rows .gia{opacity:.5}
 .fine .rows{min-height:0}.fine .rows button{min-height:42px}.err{padding:10px 14px 16px;font-size:14px;color:#46507a}
@@ -106,7 +106,7 @@ body.rc,body.bz{position:fixed;inset:0;overflow:hidden}
 .tg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.tg label{font-weight:700;color:var(--c)}.tg input{width:100%;margin-top:6px;border:0;border-radius:14px;background:var(--crema);color:var(--ink);font-weight:800;font-size:30px;text-align:center;min-height:68px}.tg input::placeholder{font-size:18px;font-weight:500;color:#101c4080}
 .pun{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.pun div{background:var(--c);color:var(--ink);border-radius:18px;padding:16px;text-align:center;line-height:1.15}.pun b{display:block;font-size:48px;font-weight:800}.pun span{font-weight:600;overflow-wrap:anywhere}.testo+.sec{width:100%;margin-top:14px}
 .attesa{display:grid;place-content:center;text-align:center;gap:6px;height:60vh;color:var(--tenue)}.attesa h1{color:var(--crema)}
-.velo{position:fixed;inset:0;background:#050917b8;z-index:8}.sh{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,680px);max-height:88dvh;overflow:auto;background:#1b2958;border-radius:22px 22px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}.sh.su{bottom:auto;top:calc(8px + env(safe-area-inset-top));width:min(calc(100% - 16px),664px);border-radius:22px;padding-bottom:18px}
+.velo{position:fixed;inset:0;background:#050917b8;z-index:8}.sh{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,680px);max-height:88vh;max-height:88dvh;overflow:auto;background:#1b2958;border-radius:22px 22px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}.sh.su{bottom:auto;top:calc(8px + env(safe-area-inset-top));width:min(calc(100% - 16px),664px);border-radius:22px;padding-bottom:18px}
 .sh header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.sh h3{font-size:15px;font-weight:600;color:var(--tenue);margin:16px 0 8px}.sh h3:first-of-type{margin-top:0}.sh .sec{background:#33457f}.sh .seg{background:#0f1a3d}.sh>.lg{width:100%;margin-top:14px}
 .due2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.due2>div{display:grid;gap:8px;align-content:start}.due2 button{display:flex;align-items:center;gap:10px;min-height:56px;border-radius:14px;padding:6px 10px;box-shadow:inset 0 0 0 2px var(--c);text-align:left;line-height:1.1}.due2 [aria-pressed=true]{background:var(--c);color:var(--ink)}.due2 [aria-pressed=true] .pf{border-color:var(--ink);color:var(--crema)}.due2 b{overflow-wrap:anywhere;font-weight:700}
 .cor{display:grid;gap:14px}.cor b{color:var(--c);font-size:17px}.cor div div{display:grid;grid-template-columns:1fr 1fr 1.300fr 1fr 1fr;gap:6px;margin-top:6px}.cor button{background:#33457f;border-radius:12px;min-height:54px;font-weight:700;font-size:18px}.cor output{display:grid;place-items:center;font-size:28px;font-weight:800}
@@ -115,7 +115,7 @@ body.rc,body.bz{position:fixed;inset:0;overflow:hidden}
 #cd{border:0;border-radius:22px;padding:16px;width:min(94vw,380px);background:#1b2958;color:var(--crema);text-align:center}#cd::backdrop{background:#050917d0}#cd h2{font-size:18px;margin-bottom:12px}#cd p{color:var(--tenue);font-size:14px;margin-top:10px}#cv{width:100%;display:block;border-radius:50%;touch-action:none;cursor:grab}#cv.quadro{border-radius:14px}#zo{width:100%;margin:14px 0;height:28px;accent-color:var(--oro)}#cd .sec{background:#33457f}
 
 /* il pulsante */
-#bz{height:100dvh;display:grid;grid-template-columns:1fr 1fr;touch-action:none}#bz button{background:var(--c);color:var(--ink);display:grid;place-content:center;gap:8px;touch-action:none;filter:brightness(.42) saturate(.7);transition:filter .15s}#bz b{font-size:min(9vw,12vh);line-height:1.05;font-weight:800;overflow-wrap:anywhere;padding:0 2vw}#bz span{font-size:min(4vw,5vh);font-weight:600;min-height:1.4em}
+#bz{height:100vh;height:100dvh;display:grid;grid-template-columns:1fr 1fr;touch-action:none}#bz button{background:var(--c);color:var(--ink);display:grid;place-content:center;gap:8px;touch-action:none;filter:brightness(.42) saturate(.7);transition:filter .15s}#bz b{font-size:min(9vw,12vh);line-height:1.05;font-weight:800;overflow-wrap:anywhere;padding:0 2vw}#bz span{font-size:min(4vw,5vh);font-weight:600;min-height:1.4em}
 #bz.attivo button,#bz .su{filter:none}#bz .su b{animation:pop .3s}#bz .giu{filter:brightness(.25) saturate(.5)}#bn{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));text-align:center;font-weight:600;pointer-events:none}
 @media (orientation:portrait){#bz{grid-template-columns:1fr;grid-template-rows:1fr 1fr}#bz #b0{transform:rotate(180deg)}}
 </style></head><body>
@@ -178,7 +178,7 @@ const storia=(m,u)=>{try{history[m](null,'',u)}catch{}};
 
 // ---------- stato della partita ----------
 const F0=()=>({st:'set',t:-1,who:['',''],p:0,i:0,a:[[null,null,null,null,null],[null,null,null,null,null]],n:[0,0],run:{n:0,len:0}});
-const S0=()=>({v:VER,rev:0,view:'home',names:['Squadra 1','Squadra 2'],pl:[['','',''],['','','']],score:[0,0],done:[],qn:0,qi:0,showQ:0,open:[],x:0,mult:1,ph:'duel',tt:-1,ti:[0,0],du:{f:-1,n:0,b:[-1,-1]},paid:-1,pot:0,hon:-1,g:['',''],tie:0,fin:F0(),fx:{n:0,t:''}});
+const S0=()=>({v:VER,rev:0,view:'home',names:['Squadra 1','Squadra 2'],pl:[['','',''],['','','']],score:[0,0],done:[],qn:0,qi:0,showQ:0,open:[],x:0,mult:1,ph:'duel',tt:-1,ti:[0,0],du:{f:-1,n:0,b:[-1,-1]},paid:-1,pot:0,hon:-1,g:['',''],tie:0,fin:F0(),fx:{n:0,t:''},h:0});             // h: 1 = mossa, 2 = annulla, 0 = altro
 const int=(v,a,b,d=a)=>{v=v===null||v===''?NaN:Math.round(+v);return v>=a&&v<=b?v:d};
 const str=(v,n)=>typeof v=='string'?[...v].slice(0,n).join(''):'';
 // Tutto quello che arriva da fuori passa di qui: tipi giusti, numeri nei limiti, niente sorprese
@@ -201,7 +201,7 @@ const norm=o=>{
   const f=o.fin||{};
   s.fin={st:['set','ready','run','rev'].includes(f.st)?f.st:'set',t:int(f.t,-1,1),who:two(f.who,v=>str(v,14)),p:int(f.p,0,1),i:int(f.i,0,4),
     a:two(f.a,l=>[0,1,2,3,4].map(i=>l?.[i]==null?null:int(l[i],-2,Q[FINQ[i]].r.length-1,null))),n:two(f.n,v=>int(v,0,5)),run:{n:int(f.run?.n,0,1e12),len:int(f.run?.len,0,60)}};
-  s.fx={n:int(o.fx?.n,0,1e12),t:str(o.fx?.t,8)};
+  s.fx={n:int(o.fx?.n,0,1e12),t:str(o.fx?.t,8)};s.h=int(o.h,0,2);
   return s};
 let S=norm(J(LS.get(K)))||S0(),hist=J(LS.get('feud-hist'),[]);
 if(!Array.isArray(hist))hist=[];
@@ -266,7 +266,7 @@ const M={
   tieg(s,t,v){s.g[t]=v===''?'':int(v,0,100,'');return''},
   tieshow(s){if(s.view!='tie'||s.tie)return false;s.tie=1;return'win'},
   sc(s,t,d){s.score[t]=Math.max(0,s.score[t]+ +d);return''},
-  reset(s){const z=S0();Object.assign(s,z,{rev:s.rev,names:s.names,pl:s.pl,qn:s.qn+1,fx:s.fx,fin:{...F0(),run:{n:s.fin.run.n+1,len:0}}});return''},
+  reset(s){const z=S0();Object.assign(s,z,{rev:s.rev,names:s.names,pl:s.pl,qn:s.qn+1,fx:s.fx,h:s.h,fin:{...F0(),run:{n:s.fin.run.n+1,len:0}}});return''},
   // finale veloce
   fteam(s,t){s.fin.t=int(t,0,1);s.fin.who=['',''];return''},
   fwho(s,t,i){const n=s.pl[t][i],w=s.fin.who;if(!n)return false;s.fin.t=int(t,0,1);const k=w.indexOf(n);if(k>=0)w[k]='';else if(!w[0])w[0]=n;else w[1]=n;return''},
@@ -283,22 +283,25 @@ const M={
 };
 const KEEP=new Set(['fteam','fwho','tieg','duplo']);
 let onChange=()=>{},push=()=>{},drawNet=()=>{};
+const ricorda=b=>{hist.push(b);while(hist.length>60)hist.shift();saveH()};
 const act=(name,...a)=>{
   if(!ready)return false;
   const b=JSON.stringify(S),c=JSON.parse(b),r=M[name](c,...a);
   if(r===false)return false;
-  if(!KEEP.has(name)&&r!='dup'){hist.push(b);while(hist.length>60)hist.shift();saveH()}
-  commit(c,r);return true};
+  const m=!KEEP.has(name)&&r!='dup';if(m)ricorda(b);
+  c.h=m?1:0;commit(c,r);return true};
 const commit=(c,fx)=>{const p=S;if(fx)c.fx={n:p.fx.n+1,t:fx};c.rev=Math.max(p.rev+1,Date.now());S=c;save();onChange(p,true);push()};
 // nomi e squadre: si cambiano senza passare dall'annulla
-const tweak=f=>{const c=JSON.parse(JSON.stringify(S));f(c);const n=norm(c);if(n)commit(n,'')};
+const tweak=f=>{const c=JSON.parse(JSON.stringify(S));f(c);const n=norm(c);if(n){n.h=0;commit(n,'')}};
 const undo=()=>{
   if(!ready)return false;let h=null;while(!h&&hist.length)h=norm(J(hist.pop()));saveH();if(!h)return false;
   const run=S.fin.run,vivo=S.fin.st=='run'&&S.view=='final';
   h.names=S.names;h.pl=S.pl;h.fx=S.fx;
   h.fin.run=vivo&&h.fin.st=='run'&&h.view=='final'?run:{n:run.n+1,len:0};
-  commit(h,'');return true};
-const adopt=n=>{const p=S;S=n;save();onChange(p,false)};
+  h.h=2;commit(h,'');return true};
+// se le mosse arrivano da un altro telefono, anche qui "annulla" deve saperle
+const nudo=s=>JSON.stringify({...s,rev:0,fx:0,h:0,fin:{...s.fin,run:0}});
+const adopt=n=>{const p=S;if(ready&&n.h==1&&nudo(p)!==nudo(n))ricorda(JSON.stringify(p));if(ready&&n.h==2){hist.pop();saveH()}S=n;save();onChange(p,false)};
 
 // ---------- collegamento tra i dispositivi ----------
 // Tre servizi gratuiti in parallelo: ne basta uno che funzioni. In più, due finestre sullo stesso computer si parlano da sole.
@@ -388,7 +391,9 @@ const tvFoto=()=>{tvCod=LS.get('feud-cod');if(!okCod(tvCod)){tvCod=nuovoCod();LS
 let cod=LS.get('feud-cod-tel'),pair=LS.get('feud-pair'),pst='',tried='',fq=[],fnow='',ferr={},dels=new Set(J(LS.get('feud-del'),[]));
 const saveD=()=>LS.set('feud-del',JSON.stringify([...dels]));
 const need=()=>[...new Set([...S.pl.flat().filter(Boolean).map(ky),...extras()])].filter(k=>FO[k]);
-const missing=()=>tvSt?[...need().filter(k=>tvSt.f[k]!==fh(FO[k])),...[...dels].filter(k=>k in tvSt.f)]:[];
+// una foto gia mandata non si rimanda se sulla TV ce n'e un'altra: l'ha cambiata un altro telefono
+let inv={};
+const missing=()=>tvSt?[...need().filter(k=>{const h=fh(FO[k]);return tvSt.f[k]!==h&&!(k in tvSt.f&&inv[tvSt.id+k]===h)}),...[...dels].filter(k=>k in tvSt.f)]:[];
 let wait={};
 const paired=()=>!!tvSt&&pair===tvSt.id&&okCod(cod);
 const abbina=async(c,muto)=>{if(!tvSt||!okCod(c)||!crypto.subtle)return;const id=tvSt.id;tried=id+c;if(!muto){pst='via';redraw()}
@@ -403,11 +408,12 @@ const fotoSync=()=>{if(role!='rc'||!tvSt)return;
 const spedisci=async()=>{if(fnow||!fq.length||!paired())return;const k=fnow=fq.shift();redraw();
   const w=rnd(6).join('');const esito=await new Promise(async r=>{wait[w]=r;setTimeout(()=>r(null),12000);try{await ev('foto',{w,...await chiudi(cod,{n:k,f:dels.has(k)&&!FO[k]?'':FO[k]||''})})}catch{r(null)}});
   delete wait[w];fnow='';
-  if(esito){delete ferr[k];if(tvSt){if(FO[k])tvSt.f[k]=fh(FO[k]);else delete tvSt.f[k]}if(!FO[k]){dels.delete(k);saveD()}}else ferr[k]=(ferr[k]||0)+1;
+  if(esito){delete ferr[k];if(tvSt){if(FO[k]){inv[tvSt.id+k]=tvSt.f[k]=fh(FO[k])}else delete tvSt.f[k]}if(!FO[k]){dels.delete(k);saveD()}}else ferr[k]=(ferr[k]||0)+1;
   redraw();if(fq.length)spedisci();else if(missing().some(k=>!(ferr[k]>2)))setTimeout(fotoSync,2500)};
 const riprova=()=>{ferr={};fq=[];fotoSync();redraw()};
-const setFoto=(k,d)=>{if(d){FO[k]=d;dels.delete(k)}else{delete FO[k];dels.add(k)}saveD();delete ferr[k];if(!saveF())alert('Memoria piena: togli qualche foto.');if(role=='tv'){onChange(S,true);tvSay()}else{fotoSync();redraw()}};
-const rinomina=(a,b)=>{if(a==b||!a||!b||!FO[a]||FO[b])return;if(S.pl.flat().map(ky).includes(a))return;FO[b]=FO[a];delete FO[a];if(tvSt&&a in tvSt.f){dels.add(a);saveD()}saveF()};
+const setFoto=(k,d)=>{if(tvSt)delete inv[tvSt.id+k];if(d){FO[k]=d;dels.delete(k)}else{delete FO[k];dels.add(k)}saveD();delete ferr[k];if(!saveF())alert('Memoria piena: togli qualche foto.');if(role=='tv'){onChange(S,true);tvSay()}else{fotoSync();redraw()}};
+// nome corretto nella stessa casella, da qualunque telefono: la foto segue la persona
+const segui=p=>{const ora=S.pl.flat().map(ky);let c=0;p.pl.forEach((l,t)=>l.forEach((n,i)=>{const a=ky(n),b=ky(S.pl[t][i]);if(!a||!b||a==b||!FO[a]||FO[b]||ora.includes(a))return;FO[b]=FO[a];delete FO[a];c=1;if(role=='rc'&&tvSt&&a in tvSt.f){tvSt.f[b]=tvSt.f[a];delete tvSt.f[a]}}));if(c)saveF()};
 // messaggi tra dispositivi
 const onEv=async d=>{
   if(d.k=='bz'){if(role!='bz'&&+d.q===S.qn&&S.du.f<0)act('buzz',+d.t);return}
@@ -582,13 +588,13 @@ const riga=(qi,a,o={})=>`<ol class="rows">${Q[qi].r.map((r,i)=>{const on=o.open?
 // --- pagine: ognuna restituisce il corpo e i tasti in basso
 const pSq=()=>{
   const ex=extras(),miss=missing(),sped=fnow||fq.length,serve=need().length>0;
-  let stato='';
+  let stato='',cd='';                                          // il codice, quando serve, sta in cima: senza quello le foto non partono
   if(!tvSt)stato=`<p class="nota">Per mandare le foto apri "La TV" sull'altro schermo.</p>`;
-  else if(!paired())stato=`<div class="cod"><label for="tcod">Codice foto scritto in basso sulla TV</label><div><input id="tcod" data-c="1" value="${pst=='no'||pst=='zero'?E(cod):''}" maxlength="6" placeholder="6 caratteri" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false">${Bt('pair','','Collega','oro')}</div><p role="status">${pst=='via'?'Controllo…':pst=='no'?'Codice sbagliato: ricontrolla le lettere sulla TV.':pst=='zero'?'La TV non risponde. È aperta?':'Serve una volta sola, per mandare le foto.'}</p></div>`;
+  else if(!paired())cd=`<div class="cod"><label for="tcod">Per le foto, scrivi il codice che vedi in basso sulla TV</label><div><input id="tcod" data-c="1" value="${pst=='no'||pst=='zero'?E(cod):''}" maxlength="6" placeholder="6 caratteri" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false">${Bt('pair','','Collega','oro')}</div><p role="status">${pst=='via'?'Controllo…':pst=='no'?'Codice sbagliato: ricontrolla le lettere sulla TV.':pst=='zero'?'La TV non risponde. È aperta?':'Serve una volta sola.'}</p></div>`;
   else if(sped)stato=`<p class="nota">Mando le foto alla TV… ne mancano ${fq.length+(fnow?1:0)}</p>`;
   else if(miss.length)stato=`<p class="nota male">${miss.length==1?'Una foto non è arrivata':miss.length+' foto non sono arrivate'} alla TV. ${Bt('retry','','Riprova','link')}</p>`;
   else stato=`<p class="nota bene">${ic('ok')} ${serve?'Tutte le foto sono sulla TV':'TV collegata: le foto arrivano da sole'}</p>`;
-  return{b:`<div class="team2">${[0,1].map(t=>`<section class="tcard c${t}"><input class="tn" data-n="${t}" value="${E(S.names[t])}" maxlength="22" aria-label="Nome della squadra ${t+1}" autocomplete="off"><div class="tri">${S.pl[t].map((n,i)=>Bt('player',t+','+i,`${pf(n,t,'big')}<b>${n?E(n):'Aggiungi'}</b>`,n?'':'vuoto')).join('')}</div></section>`).join('')}</div>
+  return{b:`${cd}<div class="team2">${[0,1].map(t=>`<section class="tcard c${t}"><input class="tn" data-n="${t}" value="${E(S.names[t])}" maxlength="22" aria-label="Nome della squadra ${t+1}" autocomplete="off"><div class="tri">${S.pl[t].map((n,i)=>Bt('player',t+','+i,`${pf(n,t,'big')}<b>${n?E(n):'Aggiungi'}</b>`,n?'':'vuoto')).join('')}</div></section>`).join('')}</div>
   <section class="blocco"><h2>Foto sulla copertina</h2><p class="nota">Ogni foto prende il posto di un omino. I giocatori ci sono già.</p><div class="mos">${ex.map(k=>Bt('extra',k,'',!paired()||miss.includes(k)?'via':'',`${bg(k)} aria-label="Foto in più, tocca per toglierla"`)).join('')}${Bt('addx','',ic('plus'),'add','aria-label="Aggiungi foto"')}</div>${stato}</section>
   <details class="blocco" ${regole?'open':''}><summary>Le regole in breve</summary><ul class="reg"><li><b>Sfida.</b> Uno per squadra, mani dietro la schiena. Chi preme per primo risponde subito. Se trova la prima in classifica vince, se no risponde anche l'altro e vince la risposta più in alto.</li><li><b>Gioca o passa.</b> Chi vince la sfida sceglie se giocare la domanda o lasciarla agli altri.</li><li><b>Tre errori.</b> Si risponde uno alla volta, senza suggerimenti. Gli sbagli della sfida non contano.</li><li><b>Furto.</b> Al terzo errore gli altri si consultano e danno una sola risposta. Se c'è, prendono tutti i punti raccolti fin lì. Se no, i punti restano a chi giocava.</li><li><b>Quanto dura.</b> Quattro o cinque domande e poi il finale. Nelle ultime due alza i punti a ×2 e ×3.</li></ul></details>
   <p class="fondo">${Bt('reset','',sicuro?'Tocca ancora per azzerare tutto':'Ricomincia la partita','link')}${Bt('esci','','Cambia schermo','link')}</p>`,
@@ -671,7 +677,7 @@ const drawRc=()=>{if(role!='rc')return;if(giu||Date.now()<ferma||inScrittura()){
   const cr=bd.querySelector('.cart'),y2=cr&&bd.dataset.key==key?cr.scrollTop:0;
   bd.className=p.full?'full':'';bd.innerHTML=p.b;bd.dataset.key=key;bd.scrollTop=y;if(y2){const c=bd.querySelector('.cart');if(c)c.scrollTop=y2}
   $('ft').innerHTML=p.f;$('ft').hidden=!p.f;$('nv').hidden=gioco;
-  $('nv').innerHTML=[['sq','Squadre'],['list','Domande'],['fin','Finale'],['win','Vincitori']].map(([a,t])=>Bt('nav',a,ic(a)+t,'',`aria-current="${pg==a?'page':'false'}"`)).join('');
+  $('nv').innerHTML=[['sq','Squadre'],['list','Domande'],['fin','Finale'],['win','Vincitori']].map(([a,t])=>Bt('nav',a,ic(a)+t,a=='sq'&&tvSt&&need().length&&(!paired()||missing().some(k=>ferr[k]>2))?'avv':'',`aria-current="${pg==a?'page':'false'}"`)).join('');
   if($('sheet').dataset.k!==sheet||sheet){$('sheet').innerHTML=sheetH();$('sheet').dataset.k=sheet||''}
   drawNet()};
 const onClkRc=()=>{const e=document.querySelector('#bd .cv');if(e&&clk){e.textContent=clk;e.classList.toggle('poco',clk<=5)}else drawRc()};
@@ -715,7 +721,7 @@ $('rc').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b|
   if(AZ[k])AZ[k](v);else if(M[k]&&!act(k,...(v===undefined?[]:[v])))drawRc()});
 $('rc').addEventListener('change',e=>{const d=e.target.dataset,v=e.target.value.trim();aspetta(150);
   if(d.n)tweak(s=>{s.names[d.n]=v});
-  else if(d.p){const[t,i]=d.p.split(',').map(Number),o=S.pl[t][i];if(o==v)return;tweak(s=>{s.pl[t][i]=v;s.fin.who=s.fin.who.map(w=>w==o?v:w)});rinomina(ky(o),ky(S.pl[t][i]));fotoSync()}
+  else if(d.p){const[t,i]=d.p.split(',').map(Number),o=S.pl[t][i];if(o==v)return;tweak(s=>{s.pl[t][i]=v;s.fin.who=s.fin.who.map(w=>w==o?v:w)});fotoSync()}
   else if(d.g)act('tieg',+d.g,v.replace(/\D/g,''))});
 $('rc').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.tagName=='INPUT'){e.target.blur();if(e.target.dataset.c)AZ.pair();if(e.target.dataset.p){sheet=null;drawRc()}}});
 $('rc').addEventListener('toggle',e=>{if(e.target.tagName=='DETAILS')regole=e.target.open},true);
@@ -736,7 +742,7 @@ const premi=t=>e=>{e.preventDefault();if(!ready||S.view!='q'||S.ph!='duel'||S.du
 [0,1].forEach(t=>$('b'+t).addEventListener('pointerdown',premi(t)));
 
 // ---------- avvio ----------
-onChange=(p,mio)=>{if(role=='tv')tvChange(p,mio);else if(role=='rc')rcChange(p,mio);else if(role=='bz')drawBz()};
+onChange=(p,mio)=>{segui(p);if(role=='tv')tvChange(p,mio);else if(role=='rc')rcChange(p,mio);else if(role=='bz')drawBz()};
 const HASH={tv:'#tv',rc:'#telecomando',bz:'#pulsante'};
 const full=()=>{try{(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)?.call(document.documentElement)?.catch?.(()=>{})}catch{}};
 const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
